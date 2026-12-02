@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Malani | Panel de administración</title>
+    <meta name="robots" content="noindex">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<main id="admin-panel" class="section">
+
+    <button id="logout-button" class="button" type="button">Cerrar sesión</button>
+
+    <h1 class="title-main">Panel de administración</h1>
+
+    <section id="list-view">
+        <button id="add-property-button" class="button" type="button">Nuevo inmueble</button>
+        <p id="loading-message" class="text">Cargando...</p>
+        <p id="property-empty" class="text" hidden>Próximamente nuevos inmuebles</p>
+        <ul id="property-list"></ul>
+    </section>
+
+    <section id="form-view" hidden>
+        <h2 class="title-main">Nuevo inmueble</h2>
+
+        <form id="property-form" novalidate>
+
+            <div class="form-field">
+                <label for="titulo">Título</label>
+                <input id="titulo" name="titulo" type="text" maxlength="100">
+            </div>
+
+            <div class="form-field">
+                <label for="descripcion">Descripción</label>
+                <textarea id="descripcion" name="descripcion" maxlength="700" rows="6"></textarea>
+            </div>
+
+            <div class="form-field">
+                <label for="direccion">Dirección</label>
+                <input id="direccion" name="direccion" type="text" maxlength="100">
+            </div>
+
+            <div class="form-field">
+                <label for="zona_id">Zona</label>
+                <select id="zona_id" name="zona_id"></select>
+            </div>
+
+            <div class="form-field">
+                <label for="tipo_id">Tipo de inmueble</label>
+                <select id="tipo_id" name="tipo_id"></select>
+            </div>
+
+            <div class="form-field">
+                <label><input id="sale-checkbox" type="checkbox"> En venta</label>
+                <label><input id="rent-checkbox" type="checkbox"> En alquiler</label>
+            </div>
+
+            <div id="sale-fields" class="form-field" hidden>
+                <label for="precio_venta">Precio de venta</label>
+                <input id="precio_venta" name="precio_venta" type="number" min="0.01" step="0.01">
+                <label for="moneda_venta">Moneda</label>
+                <select id="moneda_venta" name="moneda_venta">
+                    <option value="USD">USD</option>
+                    <option value="ARS">ARS</option>
+                </select>
+            </div>
+
+            <div id="rent-fields" class="form-field" hidden>
+                <label for="precio_alquiler">Precio de alquiler</label>
+                <input id="precio_alquiler" name="precio_alquiler" type="number" min="0.01" step="0.01">
+                <label for="moneda_alquiler">Moneda</label>
+                <select id="moneda_alquiler" name="moneda_alquiler">
+                    <option value="ARS">ARS</option>
+                    <option value="USD">USD</option>
+                </select>
+            </div>
+
+            <div id="photo-fields" class="form-field">
+                <label for="photo-input">Fotos (hasta 10, JPG o PNG)</label>
+                <input id="photo-input" name="fotos" type="file" accept="image/jpeg,image/png" multiple>
+                <p id="photo-counter" class="text">0 de 10 fotos</p>
+            </div>
+
+            <div class="form-actions">
+                <button id="save-button" class="button" type="button">Guardar</button>
+                <button id="cancel-button" class="button" type="button">Cancelar</button>
+            </div>
+
+        </form>
+    </section>
+
+</main>
+
+<div id="confirm-dialog" hidden>
+    <div class="modal-box" role="alertdialog" aria-modal="true">
+        <p id="confirm-message" class="text"></p>
+        <div class="form-actions">
+            <button id="confirm-yes-button" class="button" type="button">Sí</button>
+            <button id="confirm-no-button" class="button" type="button">No</button>
+        </div>
+    </div>
+</div>
+
+<div id="notice" hidden>
+    <p id="notice-message"></p>
+    <button id="notice-close-button" type="button">×</button>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/notice.js"></script>
+<script src="js/api.js"></script>
+<script src="js/confirm-dialog.js"></script>
+<script src="js/property-form.js"></script>
+<script src="js/panel.js"></script>
+</body>
+</html>
